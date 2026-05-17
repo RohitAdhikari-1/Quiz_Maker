@@ -1,0 +1,193 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Online Quiz Maker</title>
+
+    <link rel="stylesheet" href="style.css"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+<body>
+    <!-- REPLACE ONLY THE HOME SECTION INSIDE index.html -->
+
+<section id="home" class="section active">
+    <div class="hero">
+
+    <h1>
+        🎯 QuizVerse 🚀
+    </h1>
+
+    <p>
+        🧠 Create amazing quizzes, challenge your friends,
+        test your knowledge, and get instant results 🎉
+    </p>
+
+    <div class="hero-btns">
+
+      <button onclick="showSection('createQuiz')">
+        ✍️ Create Quiz
+      </button>
+
+      <button onclick="showSection('quizList')">
+        📚 Browse Quizzes
+      </button>
+
+    </div>
+
+  </div>
+</section>
+    <nav class="navbar">
+
+<h2>🌟 QuizVerse</h2>
+
+    <div class="nav-links">
+      <!-- REPLACE NAVBAR BUTTON TEXTS -->
+
+<button onclick="showSection('home')">🏠 Home</button>
+
+<button onclick="showSection('createQuiz')">
+  ✍️ Create Quiz
+</button>
+
+<button onclick="showSection('quizList')">
+  🎯 Take Quiz
+</button>
+
+<button onclick="showSection('auth')">
+  🔐 Login/Register
+</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <h1>Create & Take Fun Quizzes</h1>
+      <p>
+        Build custom quizzes, challenge your friends,
+        and get instant results.
+      </p>
+
+      <div class="hero-btns">
+        <button onclick="showSection('createQuiz')">
+          Create Quiz
+        </button>
+
+        <button onclick="showSection('quizList')">
+          Browse Quizzes
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH -->
+  <section id="auth" class="section">
+    <div class="card auth-card">
+
+      <div class="tabs">
+        <button class="tab-btn active-tab" onclick="showTab('loginTab', this)">
+          Login
+        </button>
+
+        <button class="tab-btn" onclick="showTab('registerTab', this)">
+          Register
+        </button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginTab" class="tab-content active-tab-content">
+        <h2>Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email"/>
+        <input type="password" id="loginPassword" placeholder="Password"/>
+
+        <button onclick="loginUser()">Login</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerTab" class="tab-content">
+        <h2>Create Account</h2>
+
+        <input type="text" id="registerName" placeholder="Full Name"/>
+        <input type="email" id="registerEmail" placeholder="Email"/>
+        <input type="password" id="registerPassword" placeholder="Password"/>
+
+        <button onclick="registerUser()">Register</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CREATE QUIZ -->
+  <section id="createQuiz" class="section">
+
+    <div class="card">
+      <h2>Create Quiz</h2>
+
+      <input type="text" id="quizTitle" placeholder="Enter Quiz Title"/>
+
+      <div id="questionsContainer"></div>
+
+      <button class="add-btn" onclick="addQuestion()">
+        <i class="fa-solid fa-plus"></i> Add Question
+      </button>
+
+      <button onclick="saveQuiz()">
+        Save Quiz
+      </button>
+    </div>
+
+  </section>
+
+  <!-- QUIZ LIST -->
+  <section id="quizList" class="section">
+
+    <div class="card">
+      <h2>Available Quizzes</h2>
+
+      <div id="quizListContainer"></div>
+    </div>
+
+  </section>
+
+  <!-- TAKE QUIZ -->
+  <section id="takeQuiz" class="section">
+
+    <div class="card">
+      <h2 id="takeQuizTitle"></h2>
+
+      <div id="quizQuestionContainer"></div>
+
+      <button id="nextBtn" onclick="nextQuestion()">
+        Next
+      </button>
+    </div>
+
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultSection" class="section">
+
+    <div class="card result-card">
+      <h2>Quiz Completed 🎉</h2>
+
+      <h3 id="scoreText"></h3>
+
+      <div id="correctAnswers"></div>
+
+      <button onclick="showSection('quizList')">
+        Back To Quizzes
+      </button>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
